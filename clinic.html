@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile Dental — Demo landing page</title>
+<meta name="description" content="Demo landing page for a dental clinic, built by Kartik Pal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3C/svg%3E">
+<style>
+  :root{--ink:#1b1410;--muted:#6b5c52;--line:#eee2d8;--accent:#c2410c;--accent-d:#9a3412;--soft:#fdf6f1;--bg:#fffdfb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.2;letter-spacing:-0.02em;margin:0}
+  p{margin:0 0 1em}
+  a{color:var(--accent-d)}
+  .demo-ribbon{background:#111;color:#fff;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:7px 10px;font-weight:600}
+  .demo-ribbon span{opacity:.75;text-transform:none;letter-spacing:0;font-weight:500}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,253,251,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{font-weight:750;font-size:18px;letter-spacing:-0.02em;display:flex;align-items:center;gap:9px}
+  .mark{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .bar a.book{background:var(--accent);color:#fff;text-decoration:none;padding:10px 15px;border-radius:10px;font-weight:650;font-size:15px;white-space:nowrap}
+  .hero{padding:46px 0 34px}
+  .hero h1{font-size:clamp(2rem,7.2vw,3.05rem);max-width:17ch}
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:50ch;margin-top:16px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .badge{font-size:13.5px;font-weight:600;background:var(--soft);border:1px solid var(--line);color:#7c4a2c;padding:6px 11px;border-radius:999px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:11px;font-weight:650;text-decoration:none;font-size:16px;border:1px solid transparent}
+  .btn-1{background:var(--accent);color:#fff}
+  .btn-1:hover{background:var(--accent-d)}
+  .btn-2{background:#fff;color:var(--ink);border-color:var(--line)}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d);margin:0 0 10px}
+  h2{font-size:clamp(1.4rem,4.6vw,1.9rem);margin-bottom:8px}
+  .sub{color:var(--muted);max-width:58ch;margin-bottom:24px}
+  .treat{display:grid;gap:12px}
+  @media(min-width:700px){.treat{grid-template-columns:repeat(2,1fr)}}
+  .treat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .treat b{display:block;font-size:16px;margin-bottom:4px}
+  .treat p{font-size:15px;color:var(--muted);margin:0}
+  .treat .price{display:block;margin-top:10px;font-size:14px;font-weight:650;color:var(--accent-d)}
+  .split{display:grid;gap:22px}
+  @media(min-width:760px){.split{grid-template-columns:1.05fr .95fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .panel h3{font-size:1.05rem;margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .row:last-child{border-bottom:0}
+  .row span:last-child{color:var(--muted);text-align:right}
+  form .field{margin-bottom:14px}
+  label{display:block;font-size:14px;font-weight:650;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1px solid #dcc9bb;border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid #f0b493;outline-offset:1px;border-color:var(--accent)}
+  textarea{min-height:78px;resize:vertical}
+  form button{width:100%;font:inherit;font-size:16px;font-weight:700;padding:14px;border:0;border-radius:11px;background:var(--accent);color:#fff;margin-top:4px}
+  form button:hover{background:var(--accent-d)}
+  .form-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+  .ok{display:none;margin-top:14px;background:#eefaf1;border:1px solid #c6ecd2;color:#14653a;padding:12px 14px;border-radius:10px;font-size:14.5px}
+  .ok.show{display:block}
+  .map{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .map .head{padding:18px 20px 4px}
+  .map .head b{display:block;font-size:16px}
+  .map .head span{font-size:14.5px;color:var(--muted)}
+  .map iframe{display:block;width:100%;height:240px;border:0}
+  footer{padding:26px 0 90px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+  .sticky{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:20}
+  .sticky a{flex:1;text-align:center;padding:13px;border-radius:11px;font-weight:700;text-decoration:none;font-size:15px}
+  .sticky .a1{background:var(--accent);color:#fff}
+  .sticky .a2{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  @media(max-width:640px){.sticky{display:flex}}
+</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo site <span>· built by Kartik Pal · clinic and content are placeholders</span></div>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><div class="mark">S</div> Smile Dental</div>
+    <a class="book" href="#appointment">Book a visit</a>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>Dentist in Gwalior, open six days a week.</h1>
+  <p>Cleanings, fillings, braces and root canals, done by one dentist you'll see every visit. Walk in without an appointment, or book a slot below.</p>
+  <div class="badges">
+    <span class="badge">Open till 8 pm</span>
+    <span class="badge">Sunday by appointment</span>
+    <span class="badge">Card and UPI accepted</span>
+  </div>
+  <div class="actions">
+    <a class="btn btn-1" href="tel:+919718453751">Call the clinic</a>
+    <a class="btn btn-2" href="#appointment">Book a slot</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Treatments</p>
+    <h2>What we do</h2>
+    <p class="sub">Prices are starting prices. The dentist tells you the final cost after looking, before any work starts.</p>
+    <div class="treat">
+      <div><b>Cleaning and polishing</b><p>Removes tartar and surface stains. About 40 minutes.</p><span class="price">from ₹800</span></div>
+      <div><b>Fillings</b><p>Tooth-coloured filling for a cavity, done in one sitting.</p><span class="price">from ₹1,200</span></div>
+      <div><b>Root canal</b><p>For a badly decayed or infected tooth. Two to three sittings.</p><span class="price">from ₹4,500</span></div>
+      <div><b>Braces and aligners</b><p>Metal, ceramic or clear aligners, with a plan made for your case.</p><span class="price">from ₹25,000</span></div>
+      <div><b>Teeth whitening</b><p>In-clinic whitening, one sitting.</p><span class="price">from ₹6,000</span></div>
+      <div><b>Kids' check-up</b><p>Check-up, fluoride and a talk on brushing, for children under 12.</p><span class="price">₹400</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Appointment</p>
+        <h2>Book a slot</h2>
+        <p class="sub">Send your details and we'll confirm the time on WhatsApp within a working day.</p>
+        <div class="panel">
+          <form id="book" novalidate>
+            <div class="field"><label for="name">Your name</label><input id="name" required placeholder="Full name"></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" required placeholder="10-digit mobile number"></div>
+            <div class="field"><label for="when">Preferred day</label><select id="when"><option>Today</option><option>Tomorrow</option><option>This week</option><option>Any day</option></select></div>
+            <div class="field"><label for="why">What's the problem</label><textarea id="why" placeholder="e.g. pain in the lower left tooth since two days"></textarea></div>
+            <button type="submit">Request appointment</button>
+            <p class="form-note">Demo form. On the real site this goes to WhatsApp or the clinic's inbox.</p>
+            <div class="ok" id="ok">Thanks. On the real site this request would reach the clinic now. Nothing was sent from this demo.</div>
+          </form>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Visit</p>
+        <h2>Clinic timings</h2>
+        <p class="sub">Near the City Centre, parking on the street.</p>
+        <div class="panel" style="margin-bottom:16px">
+          <div class="row"><span>Monday to Friday</span><span>10 am – 2 pm, 5 pm – 8 pm</span></div>
+          <div class="row"><span>Saturday</span><span>10 am – 2 pm</span></div>
+          <div class="row"><span>Sunday</span><span>By appointment</span></div>
+          <div class="row"><span>Phone</span><span>+91 97184 53751</span></div>
+        </div>
+        <div class="map">
+          <div class="head"><b>Smile Dental</b><span>1st floor, City Centre, Gwalior</span></div>
+          <iframe title="Map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=78.15%2C26.19%2C78.20%2C26.23&layer=mapnik&marker=26.21%2C78.175"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Demo page · Smile Dental · City Centre, Gwalior</footer>
+
+<div class="sticky">
+  <a class="a2" href="tel:+919718453751">Call</a>
+  <a class="a1" href="#appointment">Book a slot</a>
+</div>
+
+<script>
+  document.getElementById('book').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.replace(/\D/g, '');
+    if (!name || phone.length < 10) {
+      alert('Please enter your name and a 10-digit phone number.');
+      return;
+    }
+    document.getElementById('ok').classList.add('show');
+  });
+</script>
+</body>
+</html>

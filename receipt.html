@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee receipt tool — Demo app by Kartik Pal</title>
+<meta name="description" content="A working fee receipt generator for coaching classes, built by Kartik Pal as a demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3C/svg%3E">
+<style>
+  :root{--ink:#0b1220;--muted:#5a6579;--line:#e2e8f2;--accent:#2563eb;--accent-d:#1d4ed8;--soft:#f5f8fd;--bg:#f7f9fc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16.5px;line-height:1.6}
+  .wrap{max-width:940px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{line-height:1.2;letter-spacing:-0.02em;margin:0}
+  p{margin:0 0 1em}
+  a{color:var(--accent)}
+  .demo-ribbon{background:#111;color:#fff;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:7px 10px;font-weight:600}
+  .demo-ribbon span{opacity:.75;text-transform:none;letter-spacing:0;font-weight:500}
+  header{padding:26px 0 6px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  header p{color:var(--muted);font-size:15px;margin:10px 0 0;max-width:60ch}
+  .layout{display:grid;gap:20px;padding:22px 0 60px}
+  @media(min-width:840px){.layout{grid-template-columns:1fr 1fr;align-items:start}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+  .panel h2{font-size:1rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-size:12.5px;margin-bottom:16px}
+  .field{margin-bottom:13px}
+  label{display:block;font-size:13.5px;font-weight:650;margin-bottom:5px}
+  input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d6deeb;border-radius:9px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid #bcd0f7;border-color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .btns{display:flex;gap:10px;margin-top:16px}
+  button{font:inherit;font-size:15.5px;font-weight:700;padding:12px 16px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+  .primary{background:var(--accent);color:#fff;flex:1}
+  .primary:hover{background:var(--accent-d)}
+  .ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .ghost:hover{background:var(--soft)}
+
+  /* receipt */
+  .receipt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:0 8px 24px rgba(11,18,32,.05)}
+  .r-top{display:flex;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:16px}
+  .r-top .org{font-size:1.15rem;font-weight:750;letter-spacing:-0.01em}
+  .r-top .org small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:3px}
+  .r-top .no{text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .r-top .no b{display:block;color:var(--ink);font-size:13.5px}
+  .r-title{text-align:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .r-grid{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:15px;margin-bottom:18px}
+  .r-grid dt{color:var(--muted)}
+  .r-grid dd{margin:0;font-weight:600;text-align:right}
+  .r-table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:14px}
+  .r-table th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:0 0 8px}
+  .r-table th:last-child,.r-table td:last-child{text-align:right}
+  .r-table td{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .r-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:12px;margin-top:2px}
+  .r-total span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .r-total b{font-size:1.35rem;letter-spacing:-0.02em}
+  .r-words{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  .r-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+  .r-foot .sign{font-size:12.5px;color:var(--muted);border-top:1px solid #c7d0de;padding-top:6px;min-width:120px;text-align:center}
+  .r-foot .paid{font-size:11.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#15803d;border:1.5px solid #15803d;padding:5px 10px;border-radius:6px}
+  @media print{
+    .demo-ribbon,header,.panel,.noprint{display:none!important}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    .layout{display:block;padding:0}
+    .receipt{border:0;box-shadow:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo app <span>· built by Kartik Pal · works in the browser, nothing is saved</span></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo"><div class="mark">₹</div> Fee receipt tool</div>
+    <p>For coaching classes and tuition teachers. Fill the form and the receipt writes itself. Print it, or save it as a PDF from the print dialog.</p>
+  </header>
+
+  <div class="layout">
+    <div class="panel noprint">
+      <h2>Receipt details</h2>
+      <form id="f" autocomplete="off">
+        <div class="field"><label for="org">Institute name</label><input id="org" value="Aarav Classes"></div>
+        <div class="two">
+          <div class="field"><label for="no">Receipt no.</label><input id="no" value="AC-0001"></div>
+          <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+        </div>
+        <div class="field"><label for="student">Student name</label><input id="student" value="Riya Sharma"></div>
+        <div class="two">
+          <div class="field"><label for="klass">Class</label><input id="klass" value="Class 10"></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" value="98xxxxxxxx" inputmode="tel"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="head">Fee for</label>
+            <select id="head">
+              <option>Tuition fee</option>
+              <option>Admission fee</option>
+              <option>Exam fee</option>
+              <option>Study material</option>
+            </select>
+          </div>
+          <div class="field"><label for="mode">Paid by</label>
+            <select id="mode">
+              <option>UPI</option>
+              <option>Cash</option>
+              <option>Card</option>
+              <option>Bank transfer</option>
+            </select>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="period">Period</label><input id="period" value="April 2027"></div>
+          <div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0" step="1" value="1800"></div>
+        </div>
+        <p class="hint">Amount in words is written out for you, in the Indian numbering style.</p>
+        <div class="btns">
+          <button class="primary" type="button" id="print">Print receipt</button>
+          <button class="ghost" type="button" id="next">Next receipt no.</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="receipt" id="receipt">
+      <div class="r-top">
+        <div class="org"><span id="o-org">Aarav Classes</span><small>Fee receipt</small></div>
+        <div class="no">No. <b id="o-no">AC-0001</b><span id="o-date"></span></div>
+      </div>
+      <p class="r-title">Received with thanks</p>
+      <dl class="r-grid">
+        <dt>Student</dt><dd id="o-student">Riya Sharma</dd>
+        <dt>Class</dt><dd id="o-klass">Class 10</dd>
+        <dt>Phone</dt><dd id="o-phone">98xxxxxxxx</dd>
+        <dt>Paid by</dt><dd id="o-mode">UPI</dd>
+      </dl>
+      <table class="r-table">
+        <thead><tr><th>Particulars</th><th>Amount</th></tr></thead>
+        <tbody><tr><td id="o-desc">Tuition fee · April 2027</td><td id="o-amt">₹1,800</td></tr></tbody>
+      </table>
+      <div class="r-total"><span>Total paid</span><b id="o-total">₹1,800</b></div>
+      <p class="r-words" id="o-words">Rupees one thousand eight hundred only</p>
+      <div class="r-foot">
+        <div class="paid">Paid</div>
+        <div class="sign">Authorised signatory</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+    'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+  function two(n) {
+    if (n < 20) return ones[n];
+    return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+  }
+  function words(num) {
+    num = Math.floor(num);
+    if (num === 0) return 'zero';
+    var parts = [];
+    var crore = Math.floor(num / 10000000); num %= 10000000;
+    var lakh = Math.floor(num / 100000); num %= 100000;
+    var thousand = Math.floor(num / 1000); num %= 1000;
+    var hundred = Math.floor(num / 100); var rest = num % 100;
+    if (crore) parts.push(two(crore) + ' crore');
+    if (lakh) parts.push(two(lakh) + ' lakh');
+    if (thousand) parts.push(two(thousand) + ' thousand');
+    if (hundred) parts.push(ones[hundred] + ' hundred');
+    if (rest) parts.push(two(rest));
+    return parts.join(' ');
+  }
+  function rupees(n) {
+    return '₹' + Number(n || 0).toLocaleString('en-IN');
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  var d = new Date();
+  $('date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  function prettyDate() {
+    var v = $('date').value;
+    if (!v) return '';
+    var p = v.split('-');
+    var dt = new Date(p[0], p[1] - 1, p[2]);
+    return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function render() {
+    var amt = Number($('amount').value || 0);
+    $('o-org').textContent = $('org').value || '—';
+    $('o-no').textContent = $('no').value || '—';
+    $('o-date').textContent = prettyDate();
+    $('o-student').textContent = $('student').value || '—';
+    $('o-klass').textContent = $('klass').value || '—';
+    $('o-phone').textContent = $('phone').value || '—';
+    $('o-mode').textContent = $('mode').value;
+    $('o-desc').textContent = $('head').value + ($('period').value ? ' · ' + $('period').value : '');
+    $('o-amt').textContent = rupees(amt);
+    $('o-total').textContent = rupees(amt);
+    $('o-words').textContent = 'Rupees ' + words(amt) + ' only';
+  }
+
+  ['org', 'no', 'date', 'student', 'klass', 'phone', 'head', 'mode', 'period', 'amount'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('print').addEventListener('click', function () { render(); window.print(); });
+
+  $('next').addEventListener('click', function () {
+    var cur = $('no').value || 'AC-0000';
+    var m = cur.match(/^(.*?)(\d+)$/);
+    if (m) {
+      var n = String(Number(m[2]) + 1);
+      while (n.length < m[2].length) n = '0' + n;
+      $('no').value = m[1] + n;
+    } else {
+      $('no').value = cur + '-2';
+    }
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik Pal — Websites and small web apps, fixed price</title>
+<meta name="description" content="Freelance web developer in Gwalior, India. Landing page ₹3,800, Flask or FastAPI backend ₹4,600, bug fixes ₹2,900. Fixed price agreed before work starts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EKP%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0d1220;
+    --muted:#5b6478;
+    --line:#e3e8f1;
+    --bg:#ffffff;
+    --soft:#f6f8fc;
+    --accent:#1d4ed8;
+    --accent-soft:#eaf0ff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.18;letter-spacing:-0.02em;margin:0}
+  p{margin:0 0 1em}
+  ul{margin:0;padding-left:1.1em}
+  li{margin:0 0 .35em}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .brand{font-weight:700;font-size:17px;letter-spacing:-0.01em;color:var(--ink)}
+  .brand span{color:var(--muted);font-weight:500}
+  .nav{display:flex;align-items:center;gap:18px;font-size:15px}
+  .nav a{color:var(--muted)}
+  .nav a:hover{color:var(--ink);text-decoration:none}
+  .nav .cta{color:#fff;background:var(--ink);padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px}
+  .nav .cta:hover{background:#000;text-decoration:none}
+  @media (max-width:640px){ .nav a:not(.cta){display:none} }
+
+  /* hero */
+  .hero{padding:52px 0 40px}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#0b6b3a;background:#e8f7ee;border:1px solid #c9ecd8;padding:6px 12px;border-radius:999px;margin-bottom:22px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#16a34a}
+  .hero h1{font-size:clamp(2rem,7.2vw,3.35rem);max-width:19ch}
+  .hero .lede{font-size:clamp(1.02rem,2.6vw,1.18rem);color:var(--muted);max-width:56ch;margin-top:18px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:650;font-size:16px;border:1px solid transparent}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#1a43bb}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#c9d2e2;background:var(--soft)}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+  .facts b{color:var(--ink);font-weight:650}
+
+  /* sections */
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h2{font-size:clamp(1.45rem,4.6vw,1.95rem);margin-bottom:10px}
+  .sub{color:var(--muted);max-width:60ch;margin-bottom:26px}
+
+  /* price cards */
+  .cards{display:grid;gap:16px}
+  @media (min-width:760px){ .cards{grid-template-columns:repeat(3,1fr)} }
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+  .card .svc{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .card .price{font-size:2rem;font-weight:750;letter-spacing:-0.03em;margin-bottom:4px}
+  .card .price small{font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .card p{font-size:15.5px;color:var(--muted);margin:10px 0 14px}
+  .card ul{font-size:15px;color:var(--ink);margin-bottom:18px}
+  .card ul li::marker{color:#9aa6bd}
+  .card .ask{margin-top:auto;font-weight:650;font-size:15px}
+
+  /* work */
+  .job{border-left:2px solid var(--line);padding:0 0 0 20px;margin:0 0 28px}
+  .job:last-child{margin-bottom:0}
+  .job h3{font-size:1.08rem}
+  .job .meta{font-size:14px;color:var(--muted);margin:4px 0 10px}
+  .job p{font-size:15.5px;margin-bottom:6px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .tag{font-size:12.5px;font-weight:600;color:#3b4a66;background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:7px}
+
+  /* demos */
+  .demos{display:grid;gap:16px}
+  @media (min-width:700px){ .demos{grid-template-columns:repeat(3,1fr)} }
+  .demo{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;color:inherit}
+  .demo:hover{text-decoration:none;border-color:#c3cfe4;box-shadow:0 6px 18px rgba(13,18,32,.06)}
+  .thumb{height:120px;display:flex;align-items:center;justify-content:center;font-weight:750;font-size:15px;letter-spacing:-0.01em;color:#fff}
+  .t1{background:linear-gradient(135deg,#0f766e,#0d9488)}
+  .t2{background:linear-gradient(135deg,#7c2d12,#c2410c)}
+  .t3{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+  .demo .body{padding:14px 16px 16px}
+  .demo .body b{display:block;font-size:15.5px}
+  .demo .body span{font-size:14px;color:var(--muted)}
+  .note{font-size:14px;color:var(--muted);margin-top:16px}
+
+  /* steps */
+  .steps{counter-reset:s;display:grid;gap:18px;margin:0;padding:0;list-style:none}
+  @media (min-width:760px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .steps li{counter-increment:s;position:relative;padding-left:44px;font-size:15.5px;color:var(--muted)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+  /* contact */
+  .contact{background:var(--soft);border-top:1px solid var(--line)}
+  .contact .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+  .contact h2{margin-bottom:8px}
+  .contact .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .contact .small{font-size:14px;color:var(--muted);margin-top:18px}
+  .contact .small a{color:var(--muted);text-decoration:underline}
+
+  footer{padding:26px 0 90px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+  /* mobile sticky cta */
+  .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .mobile-cta .btn{flex:1;padding:12px 10px;font-size:15px}
+  @media (max-width:640px){ .mobile-cta{display:flex} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">Kartik Pal <span>· Web developer</span></div>
+    <nav class="nav">
+      <a href="#work">Work</a>
+      <a href="#prices">Prices</a>
+      <a href="#demos">Demos</a>
+      <a class="cta" href="https://wa.me/919718453751">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="pill"><span class="dot"></span> Open for freelance work</div>
+    <h1>I build fast, clean websites for small businesses.</h1>
+    <p class="lede">I'm Kartik, a final-year Information Technology student at IIIT Gwalior and an SDE intern at Inforida, where I ship features for a product used by 7,000+ people. I take small, well-defined web projects at a fixed price.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wa.me/919718453751">Message me on WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:imt_2023039@iiitm.ac.in?subject=Website%20enquiry">Send an email</a>
+    </div>
+    <div class="facts">
+      <div><b>Fixed price</b> agreed before I start</div>
+      <div><b>Mobile-first</b> by default</div>
+      <div><b>Gwalior, India</b> · work remotely</div>
+    </div>
+  </div>
+
+  <section id="prices">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Three things I do, at a fixed price</h2>
+      <p class="sub">Each price covers the whole job, not an hourly estimate. We agree the scope in writing on WhatsApp or email before I start, and that number is what you pay.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="svc">Landing page</div>
+          <div class="price">₹3,800</div>
+          <p>A single page that makes people call, message or visit you. Built for a phone screen first.</p>
+          <ul>
+            <li>Design and build, one page</li>
+            <li>WhatsApp, call and directions buttons</li>
+            <li>Your photos, services, timings, map</li>
+            <li>Title and description set up for Google</li>
+            <li>One round of changes</li>
+            <li>Put live on your domain</li>
+          </ul>
+          <a class="ask" href="https://wa.me/919718453751">Ask about a landing page →</a>
+        </div>
+        <div class="card">
+          <div class="svc">Backend</div>
+          <div class="price">₹4,600</div>
+          <p>The part behind a site that stores and serves data. Built in Python, with Flask or FastAPI.</p>
+          <ul>
+            <li>REST API for your site or app</li>
+            <li>Database set up and connected</li>
+            <li>Forms that save, logins, admin view</li>
+            <li>Input checks and error handling</li>
+            <li>Deployed and handed over with notes</li>
+          </ul>
+          <a class="ask" href="https://wa.me/919718453751">Ask about a backend →</a>
+        </div>
+        <div class="card">
+          <div class="svc">Bug fixes</div>
+          <div class="price">₹2,900</div>
+          <p>Something on your site or app is broken and you need it working.</p>
+          <ul>
+            <li>I find the actual cause</li>
+            <li>Fix it and check it on a phone</li>
+            <li>A short note on what was wrong</li>
+            <li>Small changes bundled in where they fit</li>
+          </ul>
+          <a class="ask" href="https://wa.me/919718453751">Describe the bug →</a>
+        </div>
+      </div>
+      <p class="note">Domain and hosting are paid by you directly to the provider. If you already have them, I work with what you have.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h2>What I've actually built</h2>
+      <p class="sub">Real projects, with what each one does. No invented clients, no made-up numbers.</p>
+
+      <div class="job">
+        <h3>Software Development Engineer Intern — Inforida</h3>
+        <div class="meta">May 2026 to now · Remote</div>
+        <p>I work on Nucleus, Inforida's main product, which is used by 7,000+ people. I build features across the frontend and backend, fix bugs and speed things up on the admin and super-admin dashboards, and I've had 35+ pull requests merged into production.</p>
+        <div class="tags"><span class="tag">Production code</span><span class="tag">Frontend</span><span class="tag">Backend</span><span class="tag">Code review</span></div>
+      </div>
+
+      <div class="job">
+        <h3>Raksha — real-time scam detection for phone calls</h3>
+        <div class="meta">Personal project · React, Node.js, LLMs, RAG</div>
+        <p>Reads a live call transcript and flags the patterns used in digital-arrest and OTP fraud. It looks up known scam patterns in a knowledge base and passes the relevant ones to a language model, which decides whether the call looks suspicious. Built the pipeline, the API and the interface.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">RAG</span><span class="tag">LLM</span></div>
+      </div>
+
+      <div class="job">
+        <h3>PrepAI — AI mock interview platform</h3>
+        <div class="meta">Personal project · React, Node.js, MongoDB, MediaPipe</div>
+        <p>A mock interview tool that reads your resume, generates questions from it, and runs a voice interview in the browser. It also watches for cheating with face detection and tab-switch tracking. Full stack, from the database to the interview screen.</p>
+        <div class="tags"><span class="tag">MERN</span><span class="tag">Voice</span><span class="tag">MediaPipe</span></div>
+      </div>
+
+      <div class="job">
+        <h3>GamePrompt — game theory visualiser</h3>
+        <div class="meta">Personal project · React, Node.js, LLMs</div>
+        <p>You describe a situation in plain English and it turns it into a payoff matrix, works out the Nash equilibria, and shows you the strategies on screen.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">LLM</span></div>
+      </div>
+
+      <div class="job">
+        <h3>Open source — ESP-Website (Learning Unlimited)</h3>
+        <div class="meta">Django · two merged pull requests</div>
+        <p>Contributed to an open-source Django platform that manages large educational programmes: fixed a Content-Type bug in an API response and cleaned up Bootstrap components across the UI.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Open source</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <p class="eyebrow">Demos</p>
+      <h2>Three demo sites, built to show the work</h2>
+      <p class="sub">Tap any of them. They are real, working pages, not screenshots.</p>
+      <div class="demos">
+        <a class="demo" href="coaching.html">
+          <div class="thumb t1">Aarav Classes</div>
+          <div class="body"><b>Coaching class landing page</b><span>Admissions page with courses, results and a WhatsApp button</span></div>
+        </a>
+        <a class="demo" href="clinic.html">
+          <div class="thumb t2">Smile Dental</div>
+          <div class="body"><b>Clinic landing page</b><span>Treatments, timings, map and an appointment form</span></div>
+        </a>
+        <a class="demo" href="receipt.html">
+          <div class="thumb t3">Fee Receipt</div>
+          <div class="body"><b>Fee receipt tool</b><span>A working app that writes and prints a receipt</span></div>
+        </a>
+      </div>
+      <p class="note">The businesses in the first two demos are made up, for demonstration. The receipt tool is a real, working app.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, no surprises</h2>
+      <ol class="steps">
+        <li><b>You message me</b>Tell me what you need and send whatever you have: text, photos, a link to a site you like.</li>
+        <li><b>I quote it in writing</b>One fixed price and a short list of what it includes, before any work starts. You say yes or no.</li>
+        <li><b>I build and hand over</b>You get the live site or the working code, plus the notes to keep it running.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="box">
+        <h2>Tell me what you need</h2>
+        <p class="sub" style="margin-bottom:0">WhatsApp is fastest. A short message about what you want built, and I'll tell you the price and whether I can do it.</p>
+        <div class="links">
+          <a class="btn btn-primary" href="https://wa.me/919718453751">WhatsApp +91 97184 53751</a>
+          <a class="btn btn-ghost" href="mailto:imt_2023039@iiitm.ac.in?subject=Website%20enquiry">imt_2023039@iiitm.ac.in</a>
+        </div>
+        <p class="small">
+          Also on <a href="https://github.com/An-Orchids-whisper">GitHub</a> and
+          <a href="https://www.linkedin.com/in/kartik-pal-iiitm">LinkedIn</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Kartik Pal · Gwalior, India · Built by me, in plain HTML and CSS.</div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-ghost" href="mailto:imt_2023039@iiitm.ac.in?subject=Website%20enquiry">Email</a>
+  <a class="btn btn-primary" href="https://wa.me/919718453751">WhatsApp</a>
+</div>
+
+</body>
+</html>
