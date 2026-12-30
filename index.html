@@ -130,7 +130,7 @@
   @media (max-width:860px){ .live{grid-template-columns:1fr} }
   .lcard{display:block;background:var(--paper);color:#12130f;border-radius:14px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 80px -34px rgba(0,0,0,.9)}
   .lcard .shot{position:relative;display:block;background:#e8e5db;border-bottom:1px solid rgba(18,19,15,.12)}
-  .lcard .shot img{display:block;width:100%;aspect-ratio:1440/780;object-fit:cover;object-position:top left}
+  .lcard .shot img{display:block;width:100%;height:clamp(200px,23vw,330px);object-fit:cover;object-position:top left;border-bottom:1px solid rgba(18,19,15,.10)}
   .lcard .badge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:#12130f;color:var(--acid);font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
   .lcard .badge i{width:5px;height:5px;border-radius:50%;background:var(--acid);display:inline-block}
   .lcard .lbody{display:block;padding:clamp(16px,2vw,24px)}
@@ -155,6 +155,7 @@
     .prow{grid-template-columns:1fr auto;gap:5px 12px}
     .prow p{grid-column:1/3}
   }
+  @media (max-width:900px){ #work{padding-bottom:calc(var(--bar) + 46px)} }
 
   /* ---- design directions ---- */
   .dirs{margin-top:clamp(46px,7vw,90px);border-top:1px solid rgba(244,242,236,.16);padding-top:10px}
