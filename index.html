@@ -148,10 +148,10 @@
   .lcard{display:block;background:var(--paper);color:#12130f;border-radius:14px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 80px -34px rgba(0,0,0,.9)}
   .lcard .shot{position:relative;display:block;background:#e8e5db;border-bottom:1px solid rgba(18,19,15,.12)}
   .lcard .shot img{display:block;width:100%;height:clamp(200px,23vw,330px);object-fit:cover;object-position:top left;border-bottom:1px solid rgba(18,19,15,.10)}
-  .lcard .badge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:#12130f;color:var(--acid);font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+  .lcard .badge{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#12130f;color:var(--acid);font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
   .lcard .badge i{width:5px;height:5px;border-radius:50%;background:var(--acid);display:inline-block}
   .lcard .lbody{display:block;padding:clamp(16px,2vw,24px)}
-  .lcard .idx{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d6d64}
+  .lcard .idx{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6d6d64}
   .lcard h3{margin:7px 0 0;font-size:clamp(18px,2vw,25px);font-weight:500;letter-spacing:-.03em;line-height:1.06}
   .lcard p{margin:9px 0 0;font-size:13px;line-height:1.5;color:#4a4a42}
   .lcard .go2{display:inline-block;margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #12130f;padding-bottom:2px}
@@ -211,18 +211,18 @@
 
     <div class="live">
       <a class="lcard" href="https://placementpulse-placement-pulse.static.hf.space" target="_blank" rel="noopener">
-        <span class="shot"><img src="placement-pulse.png" alt="Placement Pulse dashboard with live drive counts and deadlines"><span class="badge"><i></i>Live</span></span>
+        <span class="shot"><img src="placement-pulse.png" alt="Placement Pulse dashboard with live drive counts and deadlines"></span>
         <span class="lbody">
-          <span class="idx">01 &mdash; Placement Pulse</span>
+          <span class="idx">01 &mdash; Placement Pulse<span class="badge"><i></i>Live</span></span>
           <h3>Every placement drive, sorted by deadline and eligibility</h3>
           <p>Pulls drives from public job boards, checks each one against batch, branch and CGPA, and sorts by match. Filters, search, CSV and calendar export.</p>
           <span class="go2">Open the live app &nearr;</span>
         </span>
       </a>
       <a class="lcard" href="https://an-orchids-whisper.github.io/deadline-radar/" target="_blank" rel="noopener">
-        <span class="shot"><img src="deadline-radar.png" alt="Deadline Radar board with due dates grouped by urgency"><span class="badge"><i></i>Live</span></span>
+        <span class="shot"><img src="deadline-radar.png" alt="Deadline Radar board with due dates grouped by urgency"></span>
         <span class="lbody">
-          <span class="idx">02 &mdash; Deadline Radar</span>
+          <span class="idx">02 &mdash; Deadline Radar<span class="badge"><i></i>Live</span></span>
           <h3>Paste a circular, get a deadline board</h3>
           <p>Reads a mail or circular, pulls out the dates and the action, and puts them on a board: overdue, today, next seven days. Exports to a calendar file.</p>
           <span class="go2">Open the live app &nearr;</span>
